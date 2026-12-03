@@ -44,6 +44,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.data_factory_linked_service_data_lake_storage_gen2s : (
+        !can(regex("^[-.+?/<>*%&:\\\\]+$", v.name))
+      )
+    ])
+    error_message = "any of '-' '.', '+', '?', '/', '<', '>', '*', '%', '&', ':', '\\', are not allowed"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.data_factory_linked_service_data_lake_storage_gen2s : (
         length(v.url) > 0
       )
     ])
@@ -89,6 +97,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
